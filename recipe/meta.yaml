@@ -1,6 +1,6 @@
 {% set name = "chxtools" %}
-{% set version = "3.0.2" %}
-{% set sha256 = "1d6bb5516c413f85f6502850b4e5563dc899d682adeb4aa242e1525ba59efce1" %}
+{% set version = "3.0.3" %}
+{% set sha256 = "fa9c0ed6c7a3f0d9c6cbbc6092cd15239af21c8d449dd5038f310330f6083aa1" %}
 
 package:
   name: {{ name|lower }}
@@ -9,6 +9,9 @@ package:
 source:
   url: https://github.com/NSLS-II-CHX/{{ name }}/archive/v{{ version }}.tar.gz
   sha256: {{ sha256 }}
+  patches:
+    # the pyepics package installs its module as "epics"
+    - 0001-import-epics-instead-of-pyepics.patch
 
 build:
   noarch: python
@@ -17,10 +20,11 @@ build:
 
 requirements:
   host:
-    - python >=3.6
+    - python {{ python_min }}
     - pip
+    - setuptools
   run:
-    - python >=3.6
+    - python >={{ python_min }}
     - databroker
     - eiger-io
     - matplotlib-base
@@ -32,6 +36,8 @@ requirements:
     - scipy
 
 test:
+  requires:
+    - python {{ python_min }}
   imports:
     - chxtools
     - chxtools._version
@@ -49,8 +55,8 @@ about:
   license: BSD-3-Clause
   license_file: LICENSE
   summary: |
-      Repository for data collection and analysis scripts that are useful at
-      the CHX beamline at NSLS-II (11-id).
+    Repository for data collection and analysis scripts that are useful at
+    the CHX beamline at NSLS-II (11-id).
 
 extra:
   recipe-maintainers:
