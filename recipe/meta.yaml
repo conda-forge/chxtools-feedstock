@@ -1,6 +1,6 @@
 {% set name = "chxtools" %}
-{% set version = "3.0.2" %}
-{% set sha256 = "2e13f7aef0fbdb4dbb868befadf8cbe3bd75a91a0b49d7fa55112ccc0b39b88a" %}
+{% set version = "3.0.3" %}
+{% set sha256 = "fa9c0ed6c7a3f0d9c6cbbc6092cd15239af21c8d449dd5038f310330f6083aa1" %}
 
 package:
   name: {{ name|lower }}
@@ -12,7 +12,7 @@ source:
 
 build:
   noarch: python
-  number: 1
+  number: 0
   script: "{{ PYTHON }} -m pip install . --no-deps -vv"
 
 requirements:
