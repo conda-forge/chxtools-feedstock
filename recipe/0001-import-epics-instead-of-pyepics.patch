@@ -1,0 +1,17 @@
+Import epics instead of pyepics
+
+The pyepics package installs its module as "epics".
+
+diff --git a/chxtools/chx_wrapper.py b/chxtools/chx_wrapper.py
+index c1ba6cc..460feb9 100644
+--- a/chxtools/chx_wrapper.py
++++ b/chxtools/chx_wrapper.py
+@@ -5,7 +5,7 @@ some wrapper functions for ophyd
+ """
+ 
+ from __future__ import print_function
+-from pyepics import caget, caput
++from epics import caget, caput
+ 
+ 
+ def det_select(det):

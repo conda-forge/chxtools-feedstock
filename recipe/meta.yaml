@@ -9,6 +9,9 @@ package:
 source:
   url: https://github.com/NSLS-II-CHX/{{ name }}/archive/v{{ version }}.tar.gz
   sha256: {{ sha256 }}
+  patches:
+    # the pyepics package installs its module as "epics"
+    - 0001-import-epics-instead-of-pyepics.patch
 
 build:
   noarch: python
